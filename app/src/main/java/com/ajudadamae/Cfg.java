@@ -134,15 +134,12 @@ public class Cfg {
         try { c.startActivity(i); } catch (Exception ignored) { }
     }
 
+    /** O RustDesk saiu da Play Store: o download oficial fica no GitHub. */
     public static void abrirPlayStore(Context c) {
-        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + RUSTDESK));
-        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        try { c.startActivity(i); } catch (Exception e) {
-            Intent w = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://play.google.com/store/apps/details?id=" + RUSTDESK));
-            w.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            try { c.startActivity(w); } catch (Exception ignored) { }
-        }
+        Intent w = new Intent(Intent.ACTION_VIEW,
+                Uri.parse("https://github.com/rustdesk/rustdesk/releases/latest"));
+        w.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try { c.startActivity(w); } catch (Exception ignored) { }
     }
 
     public static void ligarPara(Context c, String numero) {
