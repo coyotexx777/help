@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = System.getenv("GITHUB_RUN_NUMBER")
+def numeroVersao = runNumber ? runNumber.toInteger() : 1
+
+android {
+    namespace 'com.ajudadamae'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.ajudadamae"
+        minSdk 26
+        targetSdk 34
+        versionCode numeroVersao
+        versionName "1." + numeroVersao
+    }
+
+    // Chave fixa: assim as atualizações instalam por cima, sem desinstalar.
+    signingConfigs {
+        fixa {
+            storeFile file('ajuda.keystore')
+            storePassword 'ajudadamae123'
+            keyAlias 'ajuda'
+            keyPassword 'ajudadamae123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.fixa
+        }
+        debug {
+            signingConfig signingConfigs.fixa
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
